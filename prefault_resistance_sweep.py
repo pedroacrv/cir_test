@@ -173,6 +173,18 @@ if __name__ == '__main__':
         print('    Z2 = {:.5f} + j{:.5f} ohm'.format(thev[1].real, thev[1].imag))
         print('    Z0 = {:.5f} + j{:.5f} ohm'.format(thev[2].real, thev[2].imag))
 
+    # Export Thevenin values to CSV
+    thev_csv = os.path.join(fp, 'thevenin_results.csv')
+    with open(thev_csv, 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['Bus Name', 'kV', 'Z1_R [ohm]', 'Z1_X [ohm]', 'Z2_R [ohm]', 'Z2_X [ohm]', 'Z0_R [ohm]', 'Z0_X [ohm]'])
+        for name, kv, _vmag, _vang, _ia, thev in results:
+            writer.writerow([name, kv,
+                             round(thev[0].real, 5), round(thev[0].imag, 5),
+                             round(thev[1].real, 5), round(thev[1].imag, 5),
+                             round(thev[2].real, 5), round(thev[2].imag, 5)])
+    print('Thevenin CSV saved: ' + thev_csv)
+
     plot_results(r_vals, results, fp)
 
     OlxObj.OLCase.close()
